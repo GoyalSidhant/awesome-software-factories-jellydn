@@ -90,7 +90,7 @@ Real results from adding verification to agent-maintained repositories.
 - **Executable conventions find bugs.** Turning AGENTS.md rules into a convention-check script found a bug in [jellydn/my-ai-tools](https://github.com/jellydn/my-ai-tools): `cli.sh --dry-run` deleted installed Cline skills, because an `rm -rf` ran outside the dry-run wrapper.
 - **Silent checks rot.** A typecheck passed silently for months because its script looked for a `tsc` path that TypeScript 7 does not ship.
 - **Property tests catch shipped bugs.** proptest on [jellydn/logpilot](https://github.com/jellydn/logpilot) found 3 real bugs in shipped parser code: a panic on multi-byte whitespace, `Unknown` severity sorting above `Fatal`, and a regex overriding a structured JSON level.
-- **Formal proof costs a lot.** An Anneal proof of a 21-line selection rule in folderlens needed about 751 Lean lines (about 15:1) and runs only on Linux. For small finite inputs, an exhaustive test is already a full proof.
+- **Formal proof costs a lot.** An Anneal proof of a 21-line selection rule in folderlens needed about 751 Lean lines (about 36:1) and runs only on Linux. For small finite inputs, an exhaustive test is already a full proof.
 - **Fix the pipeline before adding tests.** Running post-land scenario steps in a pool of 2 saved about 850 s. Making silent test skips fail is worth more than adding new tests.
 
 ## Inclusion criteria
