@@ -8,6 +8,7 @@ A curated list of **AI-powered software factories**: systems that automate multi
 - [Software factories](#software-factories)
 - [Factory-building platforms](#factory-building-platforms)
 - [Learning resources](#learning-resources)
+- [Lessons from practice](#lessons-from-practice)
 - [Contributing](#contributing)
 
 ## Software factories
@@ -53,14 +54,12 @@ Focused articles, talks, and walkthroughs about **end-to-end software factories*
 - [Building your own software factory — AIE Talks](https://aietalks.com/talks/building-your-own-software-factory) — Structured code, guardrails, environments, feedback loops, and agent autonomy.
 - [Software Factories at AI Engineer World's Fair 2026 — annotated talk notes](https://github.com/sidneyhori/aiewf-2026/blob/main/01-talks/software-factories-stream.md) — Links and summaries of software factory talks.
 
-### YouTube talks and tutorials
+### Talks & Interviews
 
+- [Software factories, the future of engineering, and mindset — Matt Palmer with Lauren Tan (@poteto)](https://www.youtube.com/watch?v=7_kbBlaCQ9k) — Live discussion of software factories, the "poteto pyramid" of trust, feedback loops, taste, and cloud agents.
 - [Trust coding agents with formal verification (Dec 3, 2026)](https://www.warp.dev/events/trust-coding-agents-with-formal-verification) — Warp webinar resource page covering static checks, property-based testing, TLA+ models and automated verification loops; recording availability not verified.
-
 - [AI Architect Reveals How Software Factories Actually Work — Florian Buetow (Nov 25, 2026)](https://metacast.app/podcast/beyond-coding/1Lw9eqpv/ai-architect-reveals-how-software-factories-actually-work/VB4Ke3we) — Beyond Coding episode on pipeline stages, governance, tracing, evaluations, stress testing and human approval gates.
-
 - [Building the Agentic Software Factory — Matan Grinberg and Thomas Dohmke (World Congress 2026)](https://www.wearedevelopers.com/events/world-congress-2026-north-america/sessions/1844-building-the-agentic) — Recorded discussion of agent-first software delivery, Git hosting, and review workflows (September 24; previously unlisted).
-
 - [Building your own software factory — Eric Zakariasson](https://www.youtube.com/watch?v=rnDm57Py54A) — Practical requirements for agent-driven development.
 - [What it actually takes to build a software factory — Tereza Tížková](https://www.youtube.com/watch?v=vGCJ7diEtrw) — The autonomous software lifecycle.
 - [Building self-improving agent software factories — Suraj Gupta (Warp)](https://www.youtube.com/watch?v=TN3mj92oZ8I) — Skills, memory, model routing, and feedback.
@@ -68,6 +67,31 @@ Focused articles, talks, and walkthroughs about **end-to-end software factories*
 - [Building a Software Factory that actually works — Greg Isenberg / Ras Mic](https://www.youtube.com/watch?v=_LCeJZFIsd4) — Isolate, build, prove, ship.
 - [No Token Budget: Agentic Software Factories on Kubernetes — Carl Ross](https://youtu.be/2QK1rOmO7Vk) — Isolated runtimes, control planes, autonomous CI/CD.
 - [AI Engineer World's Fair 2026: Software Factories track](https://www.youtube.com/watch?v=htM02KMNZnk) — Conference talks, including Warp's self-improving factory.
+
+### Engineering Principles
+
+- [All Code Is Slop (Except Mine) — Lauren Tan (AI Engineer)](https://www.youtube.com/watch?v=O_zcc6Xl12g) — How the Grok Bot team at SpaceXSI shipped 11,000 PRs in a month with about a 0.5% revert rate, using enforceable architecture, lint rules, runtime checks, and TLA+/Lean verification.
+
+### Reference Implementations
+
+- [Warp Factory Examples](https://github.com/warpdotdev/warp-factory-examples) — Reference factory definitions as code for Warp Factories, from a single review automation to a multi-stage issue-to-PR workflow; copy one into your repository and adapt it.
+
+### Verification & Testing
+
+Tools a factory can use as validation gates.
+
+- [Bombadil](https://github.com/antithesishq/bombadil) — Antithesis' property-based testing for web and terminal UIs; explores the UI autonomously and checks correctness properties locally, in CI, or inside Antithesis.
+- [Anneal](https://github.com/google/anneal) — Google's formal verifier for Rust in Lean 4; checks a program against its specification and proof and reports what is proven, assumed, and wrong (alpha quality).
+
+## Lessons from practice
+
+Real results from adding verification to agent-maintained repositories.
+
+- **Executable conventions find bugs.** Turning AGENTS.md rules into a convention-check script found a bug in [jellydn/my-ai-tools](https://github.com/jellydn/my-ai-tools): `cli.sh --dry-run` deleted installed Cline skills, because an `rm -rf` ran outside the dry-run wrapper.
+- **Silent checks rot.** A typecheck passed silently for months because its script looked for a `tsc` path that TypeScript 7 does not ship.
+- **Property tests catch shipped bugs.** proptest on [jellydn/logpilot](https://github.com/jellydn/logpilot) found 3 real bugs in shipped parser code: a panic on multi-byte whitespace, `Unknown` severity sorting above `Fatal`, and a regex overriding a structured JSON level.
+- **Formal proof costs a lot.** An Anneal proof of a 21-line selection rule in folderlens needed about 751 Lean lines (about 15:1) and runs only on Linux. For small finite inputs, an exhaustive test is already a full proof.
+- **Fix the pipeline before adding tests.** Running post-land scenario steps in a pool of 2 saved about 850 s. Making silent test skips fail is worth more than adding new tests.
 
 ## Inclusion criteria
 
