@@ -20,6 +20,8 @@ A curated list of **AI-powered software factories**: systems that automate multi
 
 Projects are listed for their **factory workflows**, not merely their ability to generate code.
 
+- [Mastra Factory](https://mastra.ai/factory) ([release notes](https://mastra.ai/blog/announcing-new-capabilities-in-mastra-factory)) — Open-source configurable issue-to-PR factory with intake, triage, planning, sandboxed implementation, review, live previews and manual or automatic stage transitions; pre-1.0.
+
 - [Warp](https://www.warp.dev/) — Cloud software factory with triage, planning, implementation, review and self-improvement workflows. [Factory Blueprints](https://www.warp.dev/blog/factory-blueprints-a-new-format-for-defining-software-factories-as-code) (Dec 2, 2026) adds declarative stages, conditional transitions, configurable workers and human gates. See [Warp's factory talk](https://www.youtube.com/watch?v=htM02KMNZnk&t=17730s).
 - [8090 Software Factory](https://www.8090.ai/) ([docs](https://docs.8090.ai/), [changelog](https://docs.8090.ai/resources/changelog)) — Requirements → blueprints → work orders → coding-agent execution and linked PRs, with feedback and traceability. November 10–16 updates added usage-cost administration, MCP connector controls, PR-linked agent chats, and configurable work-order statuses; implementation and merge still involve external coding agents and human review.
 - [OpenAI Symphony](https://openai.com/index/open-source-codex-orchestration-symphony/) — Issue-driven orchestration for autonomous software work.
@@ -47,13 +49,16 @@ Tools with a documented integration interface for a specific factory lifecycle s
 
 Specifications for defining software factories, separate from the runtimes that execute them.
 
-- [Open Factory Spec (OFS)](https://github.com/warpdotdev/open-factory-spec) — An open, declarative specification from Warp for defining software factories as code, including workflows, workers, execution environments, governance and benchmarks. An emerging specification, not a factory runtime.
+- [Open Factory Spec (OFS)](https://github.com/warpdotdev/open-factory-spec) — An open, declarative specification from Warp for defining software factories as code, including workflows, workers, execution environments, governance and benchmarks. An emerging MIT-licensed specification, not a factory runtime. See the [December 10 announcement](https://www.warp.dev/blog/introducing-the-open-factory-spec-an-open-specification-for-software-factories).
 
 ## Learning resources
 
 Focused articles, talks, and walkthroughs about **end-to-end software factories** (not generic AI coding tutorials).
 
 ### Articles and technical write-ups
+
+- [How to build a software factory that self-improves — Ben Holmes (Dec 9, 2026)](https://www.warp.dev/blog/build-self-improving-software-factory) — Cost per merged PR, rubric-based run scoring, scheduled failure analysis and human-reviewed configuration improvement PRs; vendor implementation guide.
+- [Why dim software factories are the way forward — Tariq Shaukat (Dec 11, 2026)](https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/) — Risk-based human gates, deterministic checks protected from coding agents, and audit trails; Sonar-sponsored content, not independent editorial research.
 
 - [Factory Blueprints: a new format for defining software factories as code (Dec 2, 2026)](https://www.warp.dev/blog/factory-blueprints-a-new-format-for-defining-software-factories-as-code) — Warp's declarative workflow graph, separating stage transitions and human gates from worker models, tools and environments; vendor documentation.
 
@@ -77,7 +82,7 @@ Focused articles, talks, and walkthroughs about **end-to-end software factories*
 ### Talks & Interviews
 
 - [Software factories, the future of engineering, and mindset — Matt Palmer with Lauren Tan (@poteto)](https://www.youtube.com/watch?v=7_kbBlaCQ9k) — Live discussion of software factories, the "poteto pyramid" of trust, feedback loops, taste, and cloud agents.
-- [Trust coding agents with formal verification (Dec 3, 2026)](https://www.warp.dev/events/trust-coding-agents-with-formal-verification) — Warp webinar resource page covering static checks, property-based testing, TLA+ models and automated verification loops; recording availability not verified.
+- [Trust coding agents with formal verification (Dec 3, 2026)](https://www.warp.dev/events/trust-coding-agents-with-formal-verification) — [Recording (Dec 4)](https://www.youtube.com/watch?v=V549brOY5ow) — Warp demonstrations of property-based testing with fast-check, model checking with TLA+, and proof-backed code with Bend and Lean; property tests are not mathematical proofs.
 - [AI Architect Reveals How Software Factories Actually Work — Florian Buetow (Nov 25, 2026)](https://metacast.app/podcast/beyond-coding/1Lw9eqpv/ai-architect-reveals-how-software-factories-actually-work/VB4Ke3we) — Beyond Coding episode on pipeline stages, governance, tracing, evaluations, stress testing and human approval gates.
 - [Building the Agentic Software Factory — Matan Grinberg and Thomas Dohmke (World Congress 2026)](https://www.wearedevelopers.com/events/world-congress-2026-north-america/sessions/1844-building-the-agentic) — Recorded discussion of agent-first software delivery, Git hosting, and review workflows (September 24; previously unlisted).
 - [Building your own software factory — Eric Zakariasson](https://www.youtube.com/watch?v=rnDm57Py54A) — Practical requirements for agent-driven development.
